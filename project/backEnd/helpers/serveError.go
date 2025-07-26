@@ -14,10 +14,10 @@ func ServeError(w http.ResponseWriter, r *http.Request, status int) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
 	// Load and write the error page content
-	data, err := fs.ReadFile(project.StaticFS, "frontEnd/templates/"+strconv.Itoa(status)+".html")
+	data, err := fs.ReadFile(project.StaticFS, "frontEnd/template/"+strconv.Itoa(status)+".html")
 	if err != nil {
 
-		data1, err1 := fs.ReadFile(project.StaticFS, "frontEnd/templates/500.html")
+		data1, err1 := fs.ReadFile(project.StaticFS, "frontEnd/template/500.html")
 		if err1 != nil {
 			log.Printf("500 internal error: %v", err)
 			w.WriteHeader(http.StatusInternalServerError)
