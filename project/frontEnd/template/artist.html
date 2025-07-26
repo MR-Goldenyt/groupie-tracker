@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ .Artist.Name }} | Groupie Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>{{ .Artist.Name }}</h1>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/artists">Artists</a></li>
+        <li><a href="/aboutus">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container artist-page">
+    <section class="artist-summary">
+
+      <div class="image-wrapper {{if eq .Artist.ID 21}}blurred-img{{end}}">
+        <img 
+          src="{{ .Artist.Image }}" 
+          alt="{{ .Artist.Name }}" 
+          class="artist-photo">
+      </div>
+
+      <ul class="artist-info">
+        <li><strong>First Album:</strong> {{ .Artist.FirstAlbum }}</li>
+        <li><strong>Members:</strong>
+          <ul>
+            {{ range .Artist.Members }}
+              <li>{{ . }}</li>
+            {{ end }}
+          </ul>
+        </li>
+        <li><strong>Creation Date:</strong> {{ .Artist.CreationDate }}</li>
+      </ul>
+    </section>
+
+    <section class="artist-tour">
+      <h2>Tour Dates & Locations</h2>
+      <ul>
+        {{ range .LocDateList }}
+          <li>
+            <strong>{{ .Location }}</strong>
+            <ul>
+              {{ range .Dates }}
+                <li>{{ . }}</li>
+              {{ end }}
+            </ul>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+
+    <p><a class="back-link" href="/artists">← Back to Artists</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Groupie Tracker &mdash; Developed by Ahmed Alsafseef</p>
+  </footer>
+</body>
+</html>

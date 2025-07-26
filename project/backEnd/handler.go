@@ -1,0 +1,72 @@
+package backend
+
+import (
+	"net/http"
+	"strconv"
+	"strings"
+
+	"groupie-tracker/project"
+	"groupie-tracker/project/backEnd/helpers"
+)
+
+// Handler routes HTTP requests to the correct templates or static files.
+func Handler(w http.ResponseWriter, r *http.Request) {
+	artists, _, err := helpers.LoadDataSet()
+	if err != nil {
+		helpers.ServeError(w, r, http.StatusInternalServerError)
+		return
+	}
+
+	switch r.URL.Path {
+	case "/", "/home":
+		helpers.ServeEmbeddedFile(w, r, "frontEnd/template/home.html")
+
+	case "/artists":
+		helpers.RenderTemplate(w, r, "frontEnd/template/home.html", project.PageData{Artists: artists})
+
+	case "/aboutus":
+		helpers.ServeEmbeddedFile(w, r, "frontEnd/template/aboutus.html")
+
+	case "/submit":
+		handleSubmit(w, r, artists)
+
+	default:
+		helpers.ServeError(w, r, http.StatusNotFound)
+	}
+}
+
+func AssetHandler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path := strings.TrimPrefix(r.URL.Path, "/static/")
+		data, err := project.StaticFS.ReadFile("frontEnd/static/" + path)
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+
+		switch {
+		case strings.HasSuffix(path, ".css"):
+			w.Header().Set("Content-Type", "text/css")
+		case strings.HasSuffix(path, ".mp4"):
+			w.Header().Set("Content-Type", "video/mp4")
+		}
+
+		w.Write(data)
+	})
+}
+
+// handleSubmit processes the /submit route, validating the 'value' parameter and rendering the artist page.
+func handleSubmit(w http.ResponseWriter, r *http.Request, artists []project.Artist) {
+	valueStr := r.URL.Query().Get("value")
+	idx, err := strconv.Atoi(valueStr)
+	if err != nil || idx < 1 || idx > len(artists) {
+		helpers.ServeError(w, r, http.StatusBadRequest)
+		return
+	}
+
+	pageData := project.PageDataArtist{
+		Artist:      artists[idx-1],
+		LocDateList: helpers.BuildLocationDateList(idx - 1),
+	}
+	helpers.RenderTemplate(w, r, "frontEnd/template/artist.html", pageData)
+}
