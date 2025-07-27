@@ -235,3 +235,138 @@ p {
   border-radius: 8px;
   overflow: hidden;
 }
+
+body.artist-page-bg {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  height: 100vh;
+  overflow: auto;
+  position: relative;
+}
+
+body.artist-page-bg::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-top: 2rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.artist-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 3rem;
+  max-width: 1000px;
+  margin: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+}
+
+.artist-container section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid white;
+  padding-bottom: 0.5rem;
+}
+
+.artist-container ul {
+  padding-left: 1.2rem;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 2rem;
+  color: white;
+  text-decoration: underline;
+}
+
+.blurred-img body {
+  filter: blur(6px);
+}
+
+.artist-thumbnail {
+  grid-column: span 2;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.artist-thumbnail img {
+  width: 200px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+/* Tour Table */
+.tour-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  color: #222;
+}
+
+.tour-table thead {
+  background-color: var(--primary-color);
+  color: var(--light-text);
+}
+
+.tour-table th,
+.tour-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.tour-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* About Page Adjustments */
+.mission {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.mission h2 {
+  text-align: center;
+}
+
+.team-heading {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 2rem;
+}
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.creator-box {
+  background: var(--secondary-color);
+  color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  min-width: 150px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+

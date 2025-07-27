@@ -21,8 +21,8 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	case "/", "/home":
 		helpers.RenderTemplate(w, r, "frontEnd/template/home.html", project.PageData{Artists: artists})
 
-	// case "/artists":
-	// 	helpers.RenderTemplate(w, r, "frontEnd/template/home.html", project.PageData{Artists: artists})
+	 case "/artists":
+	 	helpers.RenderTemplate(w, r, "frontEnd/template/home.html", project.PageData{Artists: artists})
 
 	case "/aboutus":
 		helpers.ServeEmbeddedFile(w, r, "frontEnd/template/aboutus.html")

@@ -1,63 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>{{ .Artist.Name }} | Groupie Tracker</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
-<body>
+<body class="artist-page-bg" style="background-image: url('{{ .Artist.Image }}');">
   <header class="site-header">
-    <h1>{{ .Artist.Name }}</h1>
     <nav>
       <ul class="nav-list">
         <li><a href="/">Home</a></li>
-        <!-- <li><a href="/artists">Artists</a></li> -->
         <li><a href="/aboutus">About Us</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="container artist-page">
-    <section class="artist-summary">
+  <h1>{{ .Artist.Name }}</h1>
 
-      <div class="image-wrapper {{if eq .Artist.ID 21}}blurred-img{{end}}">
-        <img 
-          src="{{ .Artist.Image }}" 
-          alt="{{ .Artist.Name }}" 
-          class="artist-photo">
-      </div>
+  <main class="artist-container">
+    <!-- Small image -->
+    <div class="artist-thumbnail">
+      <img src="{{ .Artist.Image }}" alt="{{ .Artist.Name }}" />
+    </div>
 
-      <ul class="artist-info">
-        <li><strong>First Album:</strong> {{ .Artist.FirstAlbum }}</li>
-        <li><strong>Members:</strong>
-          <ul>
-            {{ range .Artist.Members }}
-              <li>{{ . }}</li>
-            {{ end }}
-          </ul>
-        </li>
-        <li><strong>Creation Date:</strong> {{ .Artist.CreationDate }}</li>
-      </ul>
-    </section>
-
-    <section class="artist-tour">
-      <h2>Tour Dates & Locations</h2>
+    <!-- Artist Info -->
+    <section class="artist-info">
+      <h2>Artist Info</h2>
+      <p><strong>🎵 First Album:</strong> {{ .Artist.FirstAlbum }}</p>
+      <p><strong>📅 Creation Date:</strong> {{ .Artist.CreationDate }}</p>
+      <p><strong>👥 Members:</strong></p>
       <ul>
-        {{ range .LocDateList }}
-          <li>
-            <strong>{{ .Location }}</strong>
-            <ul>
-              {{ range .Dates }}
-                <li>{{ . }}</li>
-              {{ end }}
-            </ul>
-          </li>
+        {{ range .Artist.Members }}
+          <li>{{ . }}</li>
         {{ end }}
       </ul>
     </section>
 
-    <p><a class="back-link" href="/artists">← Back to Artists</a></p>
+    <!-- Tour Table -->
+    <section class="artist-tour">
+      <h2>Tour Dates & Locations</h2>
+      <table class="tour-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Dates</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range .LocDateList }}
+          <tr>
+            <td>{{ .Location }}</td>
+            <td>
+              {{ range $index, $date := .Dates }}
+                {{ if $index }}, {{ end }}{{ $date }}
+              {{ end }}
+            </td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </section>
   </main>
+
+  <a class="back-link" href="/artists">← Back to Artists</a>
 
   <footer class="site-footer">
     <p>&copy; 2025 Groupie Tracker &mdash; Developed by Ahmed Alsafseef</p>
