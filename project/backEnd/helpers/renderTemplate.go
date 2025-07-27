@@ -8,7 +8,6 @@ import (
 	"groupie-tracker/project"
 )
 
-// renderTemplate parses and executes an HTML template with provided data.
 func RenderTemplate(w http.ResponseWriter, r *http.Request, tplPath string, data interface{}) {
 	tmpl, err := template.ParseFS(project.StaticFS, tplPath)
 	if err != nil {

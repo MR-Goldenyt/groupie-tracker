@@ -1,12 +1,11 @@
 package backend
 
 import (
+	"groupie-tracker/project"
+	"groupie-tracker/project/backEnd/helpers"
 	"net/http"
 	"strconv"
 	"strings"
-
-	"groupie-tracker/project"
-	"groupie-tracker/project/backEnd/helpers"
 )
 
 // Handler routes HTTP requests to the correct templates or static files.
@@ -47,8 +46,6 @@ func AssetHandler() http.Handler {
 		switch {
 		case strings.HasSuffix(path, ".css"):
 			w.Header().Set("Content-Type", "text/css")
-		case strings.HasSuffix(path, ".mp4"):
-			w.Header().Set("Content-Type", "video/mp4")
 		}
 
 		w.Write(data)
