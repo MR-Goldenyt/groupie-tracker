@@ -17,19 +17,21 @@
     </nav>
   </header>
   <div class="wrapper">
-    <main class="container artists-grid content unselectable">
-      {{ range .Artists }}
-        <article class="artist-card unselectable">
-          <a href="/submit?value={{ .ID }}">
-            <div class="image-wrapper">
-              <img id="id{{ .ID }}" src="{{ .Image }}" loading="lazy" alt="{{ .Name }}" class="unselectable uninteractable">
-            </div>
-            <div class="artist-name">
-              <h2>{{ .Name }}</h2>
-            </div>
-          </a>
-        </article>
-      {{ end }}
+    <main class="content unselectable">
+      <div class="container artists-grid">
+        {{ range .Artists }}
+          <article class="artist-card unselectable">
+            <a href="/submit?value={{ .ID }}">
+              <div class="image-wrapper">
+                <img id="id{{ .ID }}" src="{{ .Image }}" loading="lazy" alt="{{ .Name }}" class="unselectable uninteractable">
+              </div>
+              <div class="artist-name">
+                <h2>{{ .Name }}</h2>
+              </div>
+            </a>
+          </article>
+        {{ end }}
+      </div>
     </main>
   </div>
   <footer class="site-footer">
