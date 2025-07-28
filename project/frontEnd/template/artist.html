@@ -20,25 +20,27 @@
     <main class="container artist-page content" style="margin-top: 2%;">
       <section class="artist-summary">
 
-        <div style="padding-right: 3%;">
+        <div style="width: 300px; padding-right: 3%;">
           <img 
             id="id{{ .Artist.ID }}"
-            src="{{ .Artist.Image }}" 
+            src="{{ .Artist.Image }}"
+            loading="lazy"
             alt="{{ .Artist.Name }}" 
             class="artist-photo unselectable uninteractable">
         </div>
-
-        <ul class="artist-info">
-          <li><strong>First Album:</strong> {{ .Artist.FirstAlbum }}</li>
-          <li><strong>Members:</strong>
-            <ul>
-              {{ range .Artist.Members }}
-                <li>{{ . }}</li>
-              {{ end }}
-            </ul>
-          </li>
-          <li><strong>Creation Date:</strong> {{ .Artist.CreationDate }}</li>
-        </ul>
+        <div style="margin-top: 0.6rem;">
+          <ul class="artist-info">
+            <li><strong>First Album:</strong> {{ .Artist.FirstAlbum }}</li>
+            <li><strong>Members:</strong>
+              <ul>
+                {{ range .Artist.Members }}
+                  <li>{{ . }}</li>
+                {{ end }}
+              </ul>
+            </li>
+            <li><strong>Creation Date:</strong> {{ .Artist.CreationDate }}</li>
+          </ul>
+        </div>
       </section>
 
       <section class="artist-tour">

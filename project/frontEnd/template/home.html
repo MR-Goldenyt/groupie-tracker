@@ -22,7 +22,7 @@
         <article class="artist-card unselectable">
           <a href="/submit?value={{ .ID }}">
             <div class="image-wrapper">
-              <img id="id{{ .ID }}" src="{{ .Image }}" alt="{{ .Name }}" class="unselectable uninteractable">
+              <img id="id{{ .ID }}" src="{{ .Image }}" loading="lazy" alt="{{ .Name }}" class="unselectable uninteractable">
             </div>
             <div class="artist-name">
               <h2>{{ .Name }}</h2>
