@@ -1,16 +1,17 @@
 package helpers
 
 import (
+	"log"
 	"net/http"
+	"os"
 	"strings"
-
-	"groupie-tracker/project"
 )
 
 func ServeEmbeddedFile(w http.ResponseWriter, r *http.Request, path string) {
-	data, err := project.StaticFS.ReadFile(path)
+	data, err := os.ReadFile("project/" + path)
 	if err != nil {
-		http.NotFound(w, r)
+		log.Printf("500 internal error: %v", err)
+		ServeError(w, r, http.StatusInternalServerError)
 		return
 	}
 
