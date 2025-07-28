@@ -17,6 +17,11 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if r.Method != http.MethodGet {
+		helpers.ServeError(w,r, http.StatusMethodNotAllowed)
+		return
+	}
+
 	switch r.URL.Path {
 	case "/", "/home":
 		helpers.RenderTemplate(w, r, "frontEnd/template/home.html", project.PageData{Artists: artists})
@@ -55,6 +60,11 @@ func AssetHandler() http.Handler {
 
 // handleSubmit processes the /submit route, validating the 'value' parameter and rendering the artist page.
 func handleSubmit(w http.ResponseWriter, r *http.Request, artists []project.Artist) {
+	if r.Method != http.MethodGet {
+		helpers.ServeError(w,r, http.StatusMethodNotAllowed)
+		return
+	}
+
 	valueStr := r.URL.Query().Get("value")
 	idx, err := strconv.Atoi(valueStr)
 	if err != nil {
