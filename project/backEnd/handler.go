@@ -45,7 +45,7 @@ func AssetHandler() http.Handler {
 		path := strings.TrimPrefix(r.URL.Path, "/static/")
 		data, err := project.StaticFS.ReadFile("frontEnd/static/" + path)
 		if err != nil {
-			http.NotFound(w, r)
+			helpers.ServeError(w,r , http.StatusNotFound)
 			return
 		}
 
