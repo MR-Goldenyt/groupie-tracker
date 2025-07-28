@@ -47,8 +47,6 @@ func AssetHandler() http.Handler {
 		switch {
 		case strings.HasSuffix(path, ".css"):
 			w.Header().Set("Content-Type", "text/css")
-		case strings.HasSuffix(path, ".mp4"):
-			w.Header().Set("Content-Type", "video/mp4")
 		}
 
 		w.Write(data)
@@ -59,8 +57,11 @@ func AssetHandler() http.Handler {
 func handleSubmit(w http.ResponseWriter, r *http.Request, artists []project.Artist) {
 	valueStr := r.URL.Query().Get("value")
 	idx, err := strconv.Atoi(valueStr)
-	if err != nil || idx < 1 || idx > len(artists) {
+	if err != nil {
 		helpers.ServeError(w, r, http.StatusBadRequest)
+		return
+	} else if idx < 1 || idx > len(artists) {
+		helpers.ServeError(w, r, http.StatusNotFound)
 		return
 	}
 
