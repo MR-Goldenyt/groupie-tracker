@@ -22,6 +22,9 @@
     color: var(--text-color);
     line-height: 1.6;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
   }
 
   /* Links */
@@ -37,8 +40,7 @@
   /* Layout Container */
   .container {
     max-width: 75%;
-    margin: 0 auto;
-    margin-top: 1%;
+    margin: 1% auto;
     padding: 0 1rem;
   }
 
@@ -73,7 +75,8 @@
 
   /* Main Content */
   main {
-    padding: 2rem 0;
+    flex: 1;
+    box-sizing: border-box;
   }
 
   /* Typography Helpers */
@@ -220,8 +223,20 @@
 
   /* Error Pages */
   .error-page {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     text-align: center;
     padding: 4rem 2rem;
+  }
+
+  .error-page h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+
+  .error-page p {
+    font-size: clamp(1rem, 3vw, 2rem);
   }
 
   /* Footer */
@@ -230,7 +245,6 @@
     color: var(--light-text);
     text-align: center;
     padding: 1%;
-    margin-top: 2rem;
     font-size: 0.875rem;
   }
 
@@ -255,6 +269,7 @@
   }
 
   .unselectable {
+    -webkit-user-drag: none;
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -270,14 +285,14 @@
   }
 
   .wrapper {
-    min-height: 100vh;
+    flex: 1;
     display: flex;
     flex-direction: column;
     width: 100%;
-
   }
 
   .content {
     flex: 1;
     width: 100%;
+    padding: 2rem 0;
   }

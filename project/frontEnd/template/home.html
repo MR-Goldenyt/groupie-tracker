@@ -7,20 +7,20 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>Artists</h1>
+    <h1 class="unselectable">Artists</h1>
     <nav>
       <ul class="nav-list">
-        <li><a href="/">Home</a></li>
+        <li><a class="unselectable" href="/">Home</a></li>
         <!-- <li><a href="/artists">Artists</a></li> -->
-        <li><a href="/aboutus">About Us</a></li>
+        <li><a class="unselectable" href="/aboutus">About Us</a></li>
       </ul>
     </nav>
   </header>
   <div class="wrapper">
-    <main class="content unselectable">
+    <main class="unselectable">
       <div class="container artists-grid">
         {{ range .Artists }}
-          <article class="artist-card unselectable">
+          <article  class="artist-card unselectable">
             <a href="/submit?value={{ .ID }}">
               <div class="image-wrapper">
                 <img id="id{{ .ID }}" src="{{ .Image }}" loading="lazy" alt="{{ .Name }}" class="unselectable uninteractable">
@@ -34,8 +34,8 @@
       </div>
     </main>
   </div>
-  <footer class="site-footer">
-    <p>&copy; 2025 Groupie Tracker &mdash; Developed by Ahmed Alsafseef</p>
+  <footer class="site-footer uninteractable unselectable">
+    <p class="unselectable">&copy; 2025 Groupie Tracker &mdash; Developed by Ahmed Alsafseef</p>
   </footer>
 </body>
 </html>
