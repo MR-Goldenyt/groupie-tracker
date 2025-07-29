@@ -1,55 +1,69 @@
 package helpers
 
 import (
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "sort"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"sort"
 
-    "groupie-tracker/project"
+	"groupie-tracker/project"
 )
 
+// BuildLocationDateList fetches the relation data and returns a sorted slice of LocDate.
+// Dates are sorted chronologically by reformatting "DD-MM-YYYY" to "YYYYMMDD".
 func BuildLocationDateList(idx int) []project.LocDate {
-    type RelationResponse struct {
-        Index []project.RelationEntry `json:"index"`
-    }
+	type RelationResponse struct {
+		Index []project.RelationEntry `json:"index"`
+	}
 
-    resp, err := http.Get(project.API + "/relation")
-    if err != nil {
-        fmt.Println("Error fetching relation data:", err)
-        return nil
-    }
-    defer resp.Body.Close()
+	resp, err := http.Get(project.API + "/relation")
+	if err != nil {
+		fmt.Println("Error fetching relation data:", err)
+		return nil
+	}
+	defer resp.Body.Close()
 
-    var data RelationResponse
-    if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-        fmt.Println("Error decoding JSON:", err)
-        return nil
-    }
+	var data RelationResponse
+	if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
+		fmt.Println("Error decoding JSON:", err)
+		return nil
+	}
 
-    if idx < 0 || idx >= len(data.Index) {
-        return nil
-    }
+	if idx < 0 || idx >= len(data.Index) {
+		return nil
+	}
+	relation := data.Index[idx]
 
-    relation := data.Index[idx]
+	// 1. Extract and sort locations alphabetically
+	locs := make([]string, 0, len(relation.DatesLocations))
+	for loc := range relation.DatesLocations {
+		locs = append(locs, loc)
+	}
+	sort.Strings(locs)
 
-    // 1. Extract and sort all locations
-    keys := make([]string, 0, len(relation.DatesLocations))
-    for loc := range relation.DatesLocations {
-        keys = append(keys, loc)
-    }
-    sort.Strings(keys)
+	// 2. Build and sort dates for each location
+	var locDates []project.LocDate
+	for _, loc := range locs {
+		dates := relation.DatesLocations[loc]
 
-    // 2. Build locDates in deterministic order
-    locDates := make([]project.LocDate, 0, len(keys))
-    for _, loc := range keys {
-        dates := relation.DatesLocations[loc]
-        sort.Strings(dates) // also sort dates chronologically
-        locDates = append(locDates, project.LocDate{
-            Location: loc,
-            Dates:    dates,
-        })
-    }
+		// Chronological sort without parsing: reformat to YYYYMMDD
 
-    return locDates
+		// 01 - 01 - 2001
+		// 012  345  678910
+		// 20010101 (YYYYMMDD)
+
+		sort.Slice(dates, func(i, j int) bool {
+			key := func(s string) string {
+				return s[6:10] + s[3:5] + s[0:2]
+			}
+			return key(dates[i]) < key(dates[j])
+		})
+
+		locDates = append(locDates, project.LocDate{
+			Location: loc,
+			Dates:    dates,
+		})
+	}
+
+	return locDates
 }
