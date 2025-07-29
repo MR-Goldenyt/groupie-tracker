@@ -4,20 +4,21 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
+	// "os"
 
 	backend "groupie-tracker/project/backEnd"
-	"groupie-tracker/project/backEnd/helpers"
+	
+	// "groupie-tracker/project/backEnd/helpers"
 )
 
 func main() {
 
-	if errs := helpers.CheckRequiredAssets(); errs != nil {
-		for _, err := range errs {
-			log.Println("Server failed:", err)
-		}
-		os.Exit(1)
-	}
+	// if errs := helpers.CheckRequiredAssets(); errs != nil {
+	// 	for _, err := range errs {
+	// 		log.Println("Server failed:", err)
+	// 	}
+	// 	os.Exit(1)
+	// }
 
 	addr := ":8080"
 
